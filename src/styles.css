@@ -1390,4 +1390,50 @@ h2 em {
     font-size: 7px;
   }
 
-  .floati
+    .floating-wa {
+    right: 13px;
+    bottom: 13px;
+    padding: 12px 14px;
+  }
+
+  .product-modal {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow: auto;
+  }
+
+  .product-modal > img {
+    height: 240px;
+    min-height: 0;
+  }
+
+  .modal-copy {
+    padding: 25px;
+  }
+
+  .modal-copy h2 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .product-image {
+    height: 190px;
+  }
+
+  .product-info h3 {
+    font-size: 15px;
+  }
+
+  .product-info {
+    gap: 6px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+}
