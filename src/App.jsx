@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, Menu, X, Instagram,
@@ -621,4 +620,4 @@ Thank you!`;
                 value={form.details}
                 onChange={(e) => setForm({ ...form, details: e.target.value })}
                 placeholder="Design ideas, colours, servings, inspiration..."
-        
+         
