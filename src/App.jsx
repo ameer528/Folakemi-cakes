@@ -620,4 +620,151 @@ Thank you!`;
                 value={form.details}
                 onChange={(e) => setForm({ ...form, details: e.target.value })}
                 placeholder="Design ideas, colours, servings, inspiration..."
-         
+         />
+            </label>
+
+            <button type="submit" className="submit-button">
+              Send custom cake request
+              <ArrowUpRight size={18} />
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section className="faq-section" id="faq">
+        <div className="section-heading">
+          <span className="eyebrow">NEED TO KNOW</span>
+          <h2>Frequently asked questions</h2>
+          <p>A few helpful answers before you place your order.</p>
+        </div>
+
+        <div className="faq-list">
+          {faqs.map((faq, index) => (
+            <div className="faq-item" key={index}>
+              <button
+                className="faq-question"
+                onClick={() =>
+                  setOpenFaq(openFaq === index ? null : index)
+                }
+              >
+                <span>{faq.question}</span>
+                {openFaq === index ? <Minus size={18} /> : <Plus size={18} />}
+              </button>
+
+              {openFaq === index && (
+                <p className="faq-answer">{faq.answer}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="contact-content">
+          <span className="eyebrow">LET'S MAKE SOMETHING SPECIAL</span>
+          <h2>Your next celebration deserves a beautiful cake.</h2>
+          <p>
+            From intimate celebrations to grand occasions, let's create
+            something worth remembering.
+          </p>
+          <a
+            href={waLink("Hello Folakemi Cakes & Cookies. I'd like to make an enquiry.")}
+            target="_blank"
+            rel="noreferrer"
+            className="primary-button"
+          >
+            Chat with us on WhatsApp
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <h3>Folakemi</h3>
+          <span>CAKES & COOKIES</span>
+          <p>Thoughtfully made. Beautifully enjoyed.</p>
+        </div>
+
+        <div className="footer-links">
+          <a href="#home">Home</a>
+          <a href="#menu">Our cakes</a>
+          <a href="#about">Our story</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div className="footer-contact">
+          <p>2B, Community Road, Akoka, Lagos</p>
+          <a href="tel:+2348055212129">+234 805 521 2129</a>
+          <a
+            href={waLink("Hello, I'd like to enquire about your cakes.")}
+            target="_blank"
+            rel="noreferrer"
+          >
+            WhatsApp us
+          </a>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Folakemi Cakes & Cookies.</span>
+          <span>Made with care in Lagos, Nigeria.</span>
+        </div>
+      </footer>
+
+      <a
+        className="floating-whatsapp"
+        href={waLink("Hello Folakemi Cakes & Cookies!")}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with us on WhatsApp"
+      >
+        <MessageCircle size={22} />
+      </a>
+
+      {selectedProduct && (
+        <div
+          className="product-modal-overlay"
+          onClick={() => setSelectedProduct(null)}
+        >
+          <div
+            className="product-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={() => setSelectedProduct(null)}
+              aria-label="Close product details"
+            >
+              <X size={22} />
+            </button>
+
+            <img
+              src={selectedProduct.image}
+              alt={selectedProduct.name}
+            />
+
+            <div className="modal-content">
+              <span className="eyebrow">{selectedProduct.category}</span>
+              <h2>{selectedProduct.name}</h2>
+              <p>{selectedProduct.description}</p>
+
+              <a
+                href={waLink(
+                  `Hello, I'm interested in ${selectedProduct.name}. Please share more details and pricing.`
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="primary-button"
+              >
+                Enquire on WhatsApp
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
